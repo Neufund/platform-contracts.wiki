@@ -18,6 +18,8 @@ Universe contract server as a root of trust of Platform. Add that Universe point
 1. Singletons - there just one instance of service present in Universe. Setting new instance, replaces old one. Example: Neumark token, RoleBasedAccessPolicy
 2. Collections - there may be many such instances present in Universe. You need to add and remove instances explicitely. Example: ETO Commitment contracts, Equity Token contracts
 
+There is test coverage for essential functions, missing tests are declared
+
 **we plan to add implementation identifier on top of known service id for easier versioning and UI generation**
 
 # IdentityRegistry
