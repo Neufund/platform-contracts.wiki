@@ -1,5 +1,5 @@
 # Access Control contracts group
-Contracts in this group provide a mixin `AccessControlled` that adds ability to limit execution of public functions via `only` modifier. `AccessControlled` implements `IAccessControlled` which allows to change the controller if such controller allows (see `setAccessPolicy` which itself uses `only` modifier). 
+Contracts in this group provide a mixin `AccessControlled` that adds ability to limit execution of public functions via `only` modifier. `AccessControlled` implements `IAccessControlled` which allows to change the controller if such controller allows (see `setAccessPolicy` which itself uses `only` modifier). Primary use case for changing the controller is to totally separate access control in given contract by providing its private controller instance.
 
 Controlled contracts are controlled by a controller contract implementing `IAccessPolicy` interface (see code, it's documented).
 
@@ -9,6 +9,16 @@ Code and behaviors are documented with 100% test coverage. Read code and tests f
 
 `RoleBasedAccessPolicy` was deployed during ICBM and we intend to use it forever. 
 
+Roles are defined in `StandardRoles` (just a role to change ACLs and access policy) and ``AccessRoles` which defines all roles recognized by platform contracts.
+
+*Note that we still use other access control schemes, for example in ETOCommitment contract there are functions that only Company (Issuer) or Nominee can execute and this is done via locally implemented modifiers*
+
 # Universe
-Universe contract server as a root of trust of Platform. Add that Universe points to are supported and official "Neufund Platform" contracts.
+Universe contract server as a root of trust of Platform. Add that Universe points to are supported and official "Neufund Platform" contracts. Supported contracts are classified by `KnownInterfaces` which are unique identifiers of services provided by those contracts (can be implemented differently by particular contract with different ABI). There are two types of services:
+1. Singletons - there just one instance of service present in Universe. Setting new instance, replaces old one. Example: Neumark token, RoleBasedAccessPolicy
+2. Collections - there may be many such instances present in Universe. You need to add and remove instances explicitely. Example: ETO Commitment contracts, Equity Token contracts
+
+**we plan to add implementation identifier on top of known service id for easier versioning and UI generation**
+
+# IdentityRegistry
 
