@@ -23,11 +23,12 @@ There is test coverage for essential functions, missing tests are declared
 **we plan to add implementation identifier on top of known service id for easier versioning and UI generation**
 
 # Agreement
-Concept is well explained in IAgreement and Agreement mixin with corresponding tests. Best Agreement usage is Neumark.sol.
+Concept is well explained in `IAgreement` and `Agreement` mixin with corresponding tests. Best Agreement usage is Neumark.sol.
+Also we have a nice diagram: https://github.com/Neufund/platform-contracts#smart-contract-and-legal-contract-parity
 
 # IdentityRegistry
 We use it to store claims from a single issuer. Otherwise we have identical mechanics to uPort implementation (which is simple and cheap as well ;> https://github.com/uport-project/ethereum-claims-registry/blob/master/contracts/EthereumClaimsRegistry.sol
 
-For more details please read IIdentityRegistry and IdentityRegistry implementation. Please take a look at IdentityRecord, there is a little bit of assembly trickery and homework is to explain how it works
+For more details please read `IIdentityRegistry` and `IdentityRegistry` implementation. Please take a look at `IdentityRecord`, there is a little bit of assembly trickery and homework is to explain how it works
 
 
