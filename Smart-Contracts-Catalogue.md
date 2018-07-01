@@ -34,6 +34,12 @@ For more details please read `IIdentityRegistry` and `IdentityRegistry` implemen
 # Token Rate Oracle and Gas Exchange
 Token rate oracle provides price feeds of token pairs. Oracle is centralized and only a special platform role may provide rates. `ITokenExchangeRateOracle.sol` defines how rates are read (please note that we provide timestamps where rate was obtained). Writing is not part of oracle spec. Look at implementation of reading and writing in `SimpleExchange.sol` where public methods are sufficiently documented.
 
-Gas Exchange lets users without any Ether to exchange "other token" (ie. Euro Token) to ether. It happens via centralized service that has permission to use exchange functionality and will throttle such operations so exchanged amounts are very small. Exchange process also requires ERC20 allowance in the "other token" for the exchange contract to do the transfer of "other token" to itself (as a part of "ether purchase" transaction). Gas Exchange interface is defined in `IGasExchange.sol`. 
+Gas Exchange lets users without any Ether to exchange "other token" (ie. Euro Token) to ether. It happens via backend service that has permission to use exchange functionality and will throttle such operations so exchanged amounts are very small. Exchange process also requires ERC20 allowance in the "other token" for the exchange contract to do the `transferFrom` of "other token" to itself (as a part of "ether purchase" transaction).
+
+We intend to use it with Euro Token to onboard new users with gas. If user has no gas then how he makes allowance to exchange contract which is Ethereum transaction? In case of Euro Token he does not. There is always small constant allowance to simple exchange embedded in Euro Token Controller. That's explained separately.
+
+Gas Exchange interface is defined in `IGasExchange.sol` and implemented by `SimpleExchange.sol`. This interface is not perfect and possibly we should split it into IGas and IExchange parts so IExchange can handle token rate writes. Tbd.
+
+There is a test coverage for happy path in `SimpleExchange.js`
 
 
