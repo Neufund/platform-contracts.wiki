@@ -31,4 +31,9 @@ We use it to store claims from a single issuer. Otherwise we have identical mech
 
 For more details please read `IIdentityRegistry` and `IdentityRegistry` implementation. Please take a look at `IdentityRecord`, there is a little bit of assembly trickery and homework is to explain how it works
 
+# Token Rate Oracle and Gas Exchange
+Token rate oracle provides price feeds of token pairs. Oracle is centralized and only a special platform role may provide rates. `ITokenExchangeRateOracle.sol` defines how rates are read (please note that we provide timestamps where rate was obtained). Writing is not part of oracle spec. Look at implementation of reading and writing in `SimpleExchange.sol` where public methods are sufficiently documented.
+
+Gas Exchange lets users without any Ether to exchange "other token" (ie. Euro Token) to ether. It happens via centralized service that has permission to use exchange functionality and will throttle such operations so exchanged amounts are very small. Exchange process also requires ERC20 allowance in the "other token" for the exchange contract to do the transfer of "other token" to itself (as a part of "ether purchase" transaction). Gas Exchange interface is defined in `IGasExchange.sol`. 
+
 
