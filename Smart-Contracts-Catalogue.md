@@ -42,4 +42,36 @@ Gas Exchange interface is defined in `IGasExchange.sol` and implemented by `Simp
 
 There is a test coverage for happy path in `SimpleExchange.js`
 
+# EtherToken and ICBMEtherToken
+ICBMEtherToken is ERC223 compatible token that is used to keep ether of ICBM investors. Currently all ether is kept as ICBMLockedAccount balance (so this contract is the only token holder). We didn't intend to migrate from this contract however a few things changed
+• Ethereum community settled on different callback function name for ERC223 (compare `IERC223LegacyCallback` vs `IERC223Callback`)
+• We need a few convenience methods that will make our UX better.
+
+So we offer new EtherToken. It's based on zeppelin/StandardToken (which does not have much in common with Zeppelin now). It's not a snapshot token. Code base is simple read it!
+
+Now we have two convenience methods
+• depositAndTransfer
+• withdrawAndSend
+
+Homework is to explain what they do. The problem solved is as follows: as investor you have ether on your wallet but you can also have ether in ether token. Now you want to invest whole amount. or withdraw to other wallet (whole amount). we do not want to bother investor with such complexity...
+
+look at the tests of ICBMEtherToken and EtherToken - how they are standardized. tests for convenience methods are missing. this code was never run
+
+# EuroToken and EuroTokenController
+Token controller is a pattern that let's you abstract away checking who can do transfer to whom (also deposit, withdraw, allowance).
+We use it to limit transfers in Euro Token but also in Equity Token (where you need voting to enable transfers). Token controller is a powerful pattern.
+Euro Token is even simpler than Ether Token, derives from the same code base.
+• look how token controller is attached via modifiers
+• look how permanent allowance for gas exchange works (in `transferFrom` overrid). super ugly trick, I know
+Now the token controller.
+The only complicated thing is logic to allow transfer to happen in `isTransferAllowedPrivate`
+• you can explicitely enable an address to send or receive transfers (`setAllowedTransfer...`) - it's an mechanism from old ICBMEuroToken. It overrides other logic
+• you can receive transfer if you are ETO contract and sender has KYC
+• you can send when you are ETO contract and sender has KYC (refund, payout of fund-raising amount to Nominee)
+
+Also look how euro token controller settings are changed and what special transfer permissions are set
+
+There is interesting quirk for transfer with a broker. I'll explain that later.
+
+EuroTokenController has separate tests, we still are missing several tests they must be implemented
 
