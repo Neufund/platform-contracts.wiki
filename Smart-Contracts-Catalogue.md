@@ -75,3 +75,13 @@ There is interesting quirk for transfer with a broker. I'll explain that later.
 
 EuroTokenController has separate tests, we still are missing several tests they must be implemented
 
+# PlatformTerms, ETOTerms, DurationTerms and ShareholderRights
+Required read: https://github.com/Neufund/platform-backend/wiki/5.7.-Use-Case-ETO-Listing - the role of each contract is explained.
+
+ETOTerms contains several function to manage whitelist and also abstracts away computations of min - max tickets, token prices etc. for particular investor. This (in theory) allows to change discount and pricing structure (for example: introduce price curves) without changing ETO Commitment.
+
+For each contract there is unfinished test suite. Objective is to finish them. Also PlatformTerms are not fully tested. See todo in deploymentContracts.js helper.
+
+ETOTerms will get upgrade for whitelist discounts: https://github.com/Neufund/platform-contracts/issues/130
+
+
