@@ -84,4 +84,15 @@ For each contract there is unfinished test suite. Objective is to finish them. A
 
 ETOTerms will get upgrade for whitelist discounts: https://github.com/Neufund/platform-contracts/issues/130
 
+# ICommitment, IETOCommitment and ETO State Machine implementation
+`ICommitment` - describes basic interface of all commitments (ETOs, ICBM, other ICOs) that may happen on the platform. It requires proper tracking of investments (via events), investment happening only via ERC223 compatible payment tokens (fallback) and basic state: like commitment is finished and if it succeeded.
+`IETOCommitment` - describes ETO Commitment process, defines states (IETOCommitmentStates), and method to check ETO progress. It also introduces concept of ETOCommitment observer. Observer is a callback interface that is called on every state transition of IETOCommitment. Currently the observer is Equity Token Controller. This will be explained later.
+`ETOTimedStateMachine` - implements time induced state machine. It develops concepts from ICBM/Commitment/ICBMStateMachine. All methods that participate in state (require to be run in certain state and be able to modify state) must use `withStateTransition` modifier. Please its code. It basically explains how state machine works.
+* before body is executed, we check time. if we see that state transition is required we do it (one by one - if states must be skipped)
+* after body is executed, we check if we should change state due to business logic (for example max cap was reached and we should finalize ETO)
+* derived contract has no access to state or timestamps. it is wired to state changes and can also influence state by implementing internal observer interface (will be extracted for clarity)
+* by implementing that interface, derived contract is aware of time induced transitions and can override those (example: next default state is claim which happens after 30 days but derived class overrides with refund because max cap was not reached)
+* it can also induce state transition due to business logic.
+
+happy path was tested, the task is to provide full tests for state machine by implementing placeholding eto commitment contract and checking all possible state changes (with overrides and mocked logic) - see tests for ICBM/Commitment where state machine is tested extensively
 
