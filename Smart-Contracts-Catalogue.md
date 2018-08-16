@@ -96,3 +96,11 @@ ETOTerms will get upgrade for whitelist discounts: https://github.com/Neufund/pl
 
 happy path was tested, the task is to provide full tests for state machine by implementing placeholding eto commitment contract and checking all possible state changes (with overrides and mocked logic) - see tests for ICBM/Commitment where state machine is tested extensively
 
+# ETO Commitment - investment via payment token
+Investment happens via supported payment token via ERC223 callback. We'll get through the whole process from the investor's side
+- reserve (commit)
+- claim
+- refund
+- payout
+
+we mention ICBM wallets but this is another lesson
