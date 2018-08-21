@@ -104,3 +104,23 @@ Investment happens via supported payment token via ERC223 callback. We'll get th
 - payout
 
 we mention ICBM wallets but this is another lesson
+
+# Equity Token and Equit Token Controller
+Equity Token is based on Snapshot Token which is based on MiniMe token from Giveth. Snapshots are necessary to fulfill "earned" rights of token holders. Those rights come with having the balance and include voting power, dividends, information and anything you can imagine. Those rights you do not lose with selling the token: you should be able to take past dividends and your past votes should still count.
+Here is more on snaphotting: https://github.com/Neufund/EIPs/blob/token-with-snapshots/eip-token-with-snapshots.md
+Here is more on snapshot token derivation: https://github.com/Neufund/platform-contracts/tree/master/contracts/SnapshotToken
+Other important property of Equity Token is that is it legally binding: it has corresponding legal agreement attached via `IAgreement` interface
+
+## EquityToken and EquityTokenController
+Equity token is very simple and deals just with ownership and transfer rights. It also preserves past balances. It's ERC223 token.
+Equity Token Controller is the same interface we had for euro token but in this case it represents a company (issuer) of the token and is responsible for executing rights of the token holders. In principle it says
+- how tokens are issued and destroyed
+- who can transfer to whom
+- how you can take dividend
+- what is the voting procedure (governance)
+
+basically Equity Token Controller can be any governance mechanism even a DAO. In case of Equity Token it is a contract representing off-chain company and company governance (which is very democratic).
+
+We'll implement many versions of the controller. For the launch we have PlaceholderEquityTokenController which provides only information and token issuance rights. It's intended to be upgraded with full governance version.
+
+Exercises: finish EquityToken and Placeholder tests. most of those are already declared
