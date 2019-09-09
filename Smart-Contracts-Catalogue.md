@@ -9,7 +9,7 @@ Code and behaviors are documented with 100% test coverage. Read code and tests f
 
 `RoleBasedAccessPolicy` was deployed during ICBM and we intend to use it forever. 
 
-Roles are defined in `StandardRoles` (just a role to change ACLs and access policy) and ``AccessRoles` which defines all roles recognized by platform contracts.
+Roles are defined in `StandardRoles` (just a role to change ACLs and access policy) and `AccessRoles` which defines all roles recognized by platform contracts.
 
 *Note that we still use other access control schemes, for example in ETOCommitment contract there are functions that only Company (Issuer) or Nominee can execute and this is done via locally implemented modifiers*
 
